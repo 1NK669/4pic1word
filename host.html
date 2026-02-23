@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Live Host Panel</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2b2b4a);
+      color: white;
+      text-align: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 40px;
+      background: linear-gradient(90deg, #00f5ff, #ff00c8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    #hostPanel {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 20px 30px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      width: 220px;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    }
+
+    .box.finished {
+      background: #00ff99;
+      color: black;
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(0,255,153,0.7);
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>LIVE HOST PANEL</h1>
+
+<div id="hostPanel"></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+  import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
+
+  // Firebase config
+  const firebaseConfig = {
+    apiKey: "AIzaSyBziCLeNBPX5yq-XhaDAk6DPubSowKpA1g",
+    authDomain: "pics1word-game-587e5.firebaseapp.com",
+    projectId: "pics1word-game-587e5",
+    storageBucket: "pics1word-game-587e5.firebasestorage.app",
+    messagingSenderId: "219786156041",
+    appId: "1:219786156041:web:6a9968957ae97b3e7f40d8"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  const TOTAL_LEVELS = 3; // match your game levels
+
+  const hostPanel = document.getElementById("hostPanel");
+
+  // Listen for all groups
+  onValue(ref(db, 'groups/'), (snapshot) => {
+    const data = snapshot.val() || {};
+
+    // Clear previous boxes
+    hostPanel.innerHTML = "";
+
+    // Loop through all groups in Firebase
+    for (const groupName in data) {
+      const level = data[groupName];
+
+      const div = document.createElement("div");
+      div.className = "box";
+
+      if (level >= TOTAL_LEVELS) {
+        div.classList.add("finished");
+        div.innerHTML = `${groupName}: FINISHED! 🎉`;
+      } else {
+        div.innerHTML = `${groupName}: Level ${level+1}`;
+      }
+
+      hostPanel.appendChild(div);
+    }
+  });
+</script>
+
+</body>
+</html>

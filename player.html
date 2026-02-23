@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>4 Pics 1 Word</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+
+<h1>4 Pics 1 Word</h1>
+
+<div id="groupSelect">
+  <h2>Select Group</h2>
+  <button onclick="selectGroup('group1')">Group 1</button>
+  <button onclick="selectGroup('group2')">Group 2</button>
+  <button onclick="selectGroup('group3')">Group 3</button>
+  <button onclick="selectGroup('group4')">Group 4</button>
+</div>
+
+<div id="game" style="display:none">
+  <h2 id="groupName"></h2>
+  <h3 id="levelText"></h3>
+  <div class="images">
+    <img id="img1">
+    <img id="img2">
+    <img id="img3">
+    <img id="img4">
+  </div>
+  <input type="text" id="answer">
+  <button onclick="checkAnswer()">Submit</button>
+  <p id="result"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script type="module" src="firebase.js"></script>
+<script type="module" src="game.js"></script>
+
+</body>
+</html>
